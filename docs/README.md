@@ -4,6 +4,10 @@
 
 > 总体方向已确认（2026-12-30） · 目标版本 V1.0 · 单人开发 5 周 · 预计 135 小时
 >
+> **2027-01-01 · 第 03 项已验收并归档**　[范围与 D1～D4](../openspec/changes/archive/2027-01-01-define-system-and-data-contracts/proposal.md) · [需求](../openspec/changes/archive/2027-01-01-define-system-and-data-contracts/requirements.md) · [系统与数据设计](../openspec/changes/archive/2027-01-01-define-system-and-data-contracts/design.md) · [任务](../openspec/changes/archive/2027-01-01-define-system-and-data-contracts/tasks.md) · [18 项文档验收场景](../openspec/changes/archive/2027-01-01-define-system-and-data-contracts/acceptance.md)。D1～D4 已批准；设计文档18/18通过，负责人已验收并同意归档。
+>
+> **2027-01-01 · 第 04 项提案待评审**　[模型能力验证提案](../openspec/changes/validate-model-capabilities/proposal.md) · [测试与预算设计](../openspec/changes/validate-model-capabilities/design.md) · [验收场景](../openspec/changes/validate-model-capabilities/acceptance.md)。真实小样未开始，30 元仅为预算草案。
+>
 > **2027-01-01 · 第 02 项已验收并归档**　[验收路径与结果](../openspec/changes/archive/2027-01-01-consolidate-studio-and-add-controller-picker/evidence/results.md) · [截图对照](../openspec/changes/archive/2027-01-01-consolidate-studio-and-add-controller-picker/evidence/comparison.md) · [已批准提案](../openspec/changes/archive/2027-01-01-consolidate-studio-and-add-controller-picker/proposal.md)
 >
 > **第 01 项已通过并归档**　[评审记录](../openspec/changes/archive/2027-01-01-establish-project-governance/proposal.md) · [需求覆盖核查表](../openspec/changes/archive/2027-01-01-establish-project-governance/tasks.md) · [核查方法与取舍](../openspec/changes/archive/2027-01-01-establish-project-governance/design.md)
