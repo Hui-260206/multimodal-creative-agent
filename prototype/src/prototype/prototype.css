@@ -72,7 +72,7 @@ h2{font-size:21px;font-weight:680;letter-spacing:-.3px;line-height:1.45}
 .input-box:focus-within{border-color:#a693ff;box-shadow:0 3px 20px #6949ee15,0 0 0 3px #f2efff}
 .input-box textarea{display:block;resize:none;outline:0;width:100%;font-size:14px;line-height:1.65;height:clamp(56px,8.1vh,105px);padding:0 2px}
 textarea::placeholder{color:#9b9caa}
-.input-row{margin-top:9px;gap:11px}
+.input-row{margin-top:9px;gap:11px;container-type:inline-size}
 .send{margin-left:auto;width:36px;height:36px;border-radius:12px}
 .send svg{width:21px;height:21px;stroke-width:2.2}
 .add{border-radius:10px;background:white;box-shadow:0 1px 3px #2221;border:1px solid var(--line);width:33px;height:33px}
@@ -82,7 +82,14 @@ textarea::placeholder{color:#9b9caa}
 .mode svg:last-child{width:14px;color:#898995}
 .mode-menu{position:absolute;bottom:40px;background:white;box-shadow:0 4px 24px #2c18751a;border-radius:14px;z-index:10;padding:5px;border:1px solid var(--line)}
 .mode-menu button{display:flex;border-radius:9px;padding:9px 12px;width:145px;justify-content:space-between}
-.mode-menu button:hover{background:#f4f2ff}
+.mode-menu button:hover,.mode-menu .chosen{background:#f4f2ff}
+.mode-menu .chosen{color:var(--purple)}
+.mode+.mode .mode-menu{right:0;min-width:145px}
+.input-row:has(.mode+.mode .mode-menu){margin-top:100px}
+@container (max-width:320px){
+ .mode>button{gap:3px;padding-inline:0}
+ .mode>button img{display:none}
+}
 .attachment{background:#f4f2ff;color:#6951cf;font-size:12px;width:fit-content;padding:4px 10px 4px 4px;border-radius:8px;margin-bottom:10px}
 .attachment img{width:30px;height:30px;object-fit:cover;border-radius:6px}
 .attachment svg{width:14px}

@@ -2,16 +2,16 @@
 
 ## Context
 
-[提案](proposal.md)的依据是 [PR-01～15 与 U01～13](../../../docs/01-product/01-产品需求规格说明书.md)及[第 01 项核查记录](../archive/2027-01-01-establish-project-governance/tasks.md)。2027-01-01 对照 `git diff --exit-code 8d4757b -- prototype` 无差异。以下来自静态源码检查，运行表现待获批后采集。当前没有安装 `prototype/node_modules`，项目脚本提供开发、构建和预览，未提供测试脚本。
+[提案](proposal.md)的依据是 [PR-01～15 与 U01～13](../../../../docs/01-product/01-产品需求规格说明书.md)及[第 01 项核查记录](../2027-01-01-establish-project-governance/tasks.md)。2027-01-01 对照 `git diff --exit-code 8d4757b -- prototype` 无差异。以下来自静态源码检查，运行表现待获批后采集。提案时尚未安装 `prototype/node_modules`，项目脚本提供开发、构建和预览，未提供测试脚本。
 
 | 检查点 | 当前关联与清理边界 |
 |---|---|
-| [main.tsx](../../../prototype/src/main.tsx) 与 [Studio.tsx](../../../prototype/src/prototype/Studio.tsx) | 前者按查询字符串是否含 `classic` 切换入口，后者的历史弹窗仍有 `?classic#history`。移除分支和跳转，保留当前项目列表、新建、打开及删除确认 |
-| [App.tsx](../../../prototype/src/App.tsx) | 当前版也挂载 App 并传入 `agent`。它仍会按 `#history` 隐藏首页并读取旧库。移除旧哈希监听、搜索、独立任务计时与取消、结果列表和旧历史读写。保留首页、模式草稿、收藏、积分、使用同款和当前提交路径 |
-| [Works.tsx](../../../prototype/src/Works.tsx) 与 [storage.ts](../../../prototype/src/storage.ts) | 保留作品网格、详情、提示、弹窗和共享下载。仅删除旧历史专属显示及删除回调。确认不再有引用后才移除旧存储模块，禁止删除浏览器数据库 |
-| [demo.ts](../../../prototype/src/prototype/demo.ts)、[media.ts](../../../prototype/src/media.ts)、[data.ts](../../../prototype/src/data.ts) | 当前单项任务经 `Studio.start → plan → simulate → generate`，仍依赖已有媒体生成、录制、上传、示例、模型与计费函数。移除旧提交分支时保留这条路径 |
-| [prototype.css](../../../prototype/src/prototype/prototype.css)、[home.css](../../../prototype/src/prototype/home.css)、[style.css](../../../prototype/src/style.css) | 第一个文件导入后两者，主样式还引入 Tailwind CSS。保留导入顺序和样式作用域，只清理可证明旧版独占的规则 |
-| [原型说明](../../../prototype/README.md)与离线文件 | 移除旧版说明，保留启动、构建、当前演示路径和存储限制。现有构建脚本未声明如何生成单文件离线包，按 D3 标明快照与当前构建的差别 |
+| [main.tsx](../../../../prototype/src/main.tsx) 与 [Studio.tsx](../../../../prototype/src/prototype/Studio.tsx) | 前者按查询字符串是否含 `classic` 切换入口，后者的历史弹窗仍有 `?classic#history`。移除分支和跳转，保留当前项目列表、新建、打开及删除确认 |
+| [App.tsx](../../../../prototype/src/App.tsx) | 当前版也挂载 App 并传入 `agent`。它仍会按 `#history` 隐藏首页并读取旧库。移除旧哈希监听、搜索、独立任务计时与取消、结果列表和旧历史读写。保留首页、模式草稿、收藏、积分、使用同款和当前提交路径 |
+| [Works.tsx](../../../../prototype/src/Works.tsx) 与 `storage.ts`（基线 `8d4757b`，本次已移除） | 保留作品网格、详情、提示、弹窗和共享下载。仅删除旧历史专属显示及删除回调。确认不再有引用后才移除旧存储模块，禁止删除浏览器数据库 |
+| [demo.ts](../../../../prototype/src/prototype/demo.ts)、[media.ts](../../../../prototype/src/media.ts)、[data.ts](../../../../prototype/src/data.ts) | 当前单项任务经 `Studio.start → plan → simulate → generate`，仍依赖已有媒体生成、录制、上传、示例、模型与计费函数。移除旧提交分支时保留这条路径 |
+| [prototype.css](../../../../prototype/src/prototype/prototype.css)、[home.css](../../../../prototype/src/prototype/home.css)、[style.css](../../../../prototype/src/style.css) | 第一个文件导入后两者，主样式还引入 Tailwind CSS。保留导入顺序和样式作用域，只清理可证明旧版独占的规则 |
+| [原型说明](../../../../prototype/README.md)与离线文件 | 移除旧版说明，保留启动、构建、当前演示路径和存储限制。现有构建脚本未声明如何生成单文件离线包，按 D3 标明快照与当前构建的差别 |
 
 ## Goals / Non-Goals
 
@@ -30,7 +30,7 @@
 
 ### D2 分开管理偏好与轮次
 
-[Composer.tsx](../../../prototype/src/Composer.tsx) 现有菜单提供勾选、点击外部、焦点移出、Escape 关闭能力。[Conversation.tsx](../../../prototype/src/prototype/Conversation.tsx) 的执行模式菜单使用单独的样式和失焦处理。拟复用菜单交互，保留各自样式作用域。首页经 App 传递，画布直接从 Studio 接收相同选择和更新操作。两个菜单互斥，短标签及必要换行给上传、执行模式和发送按钮留出空间，画布菜单向上展开。
+[Composer.tsx](../../../../prototype/src/Composer.tsx) 现有菜单提供勾选、点击外部、焦点移出、Escape 关闭能力。[Conversation.tsx](../../../../prototype/src/prototype/Conversation.tsx) 的执行模式菜单使用单独的样式和失焦处理。拟复用菜单交互，保留各自样式作用域。首页经 App 传递，画布直接从 Studio 接收相同选择和更新操作。两个菜单互斥，短标签及必要换行给上传、执行模式和发送按钮留出空间，画布菜单向上展开。
 
 | 数据 | 写入时机 | 读取及异常处理 |
 |---|---|---|

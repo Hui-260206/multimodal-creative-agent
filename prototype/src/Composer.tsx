@@ -1,40 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Check, ChevronDown, Clapperboard, Copy, Dices, Image, ImagePlus, ImageUpscale, LoaderCircle, Palette, Proportions, Sparkles, SquarePen, Timer, X, Zap, WandSparkles, ArrowUpRight, Bot } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Clapperboard, Copy, Dices, Image, ImagePlus, ImageUpscale, LoaderCircle, Palette, Proportions, Sparkles, SquarePen, Timer, X, Zap, WandSparkles, ArrowUpRight, Bot } from 'lucide-react'
 import {ideas,status,type Run} from './prototype/demo'
 import { cost, editPrompts, examples, models, modes, ratios, styles, type Draft, type Mode } from './data'
 import { upload } from './media'
-
-function Menu({ title, icon, value, options, onSelect }: {
-  title: string, icon: ReactNode, value: string, options: string[], onSelect: (key: string) => void
-}) {
-  const [open, setOpen] = useState(false)
-  const root = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const close = (e: Event) => { if (!root.current?.contains(e.target as Node)) setOpen(false) }
-    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('pointerdown', close)
-    document.addEventListener('focusin', close)
-    document.addEventListener('keydown', escape)
-    return () => {
-      document.removeEventListener('pointerdown', close)
-      document.removeEventListener('focusin', close)
-      document.removeEventListener('keydown', escape)
-    }
-  }, [open])
-  return <div className="relative" ref={root}>
-    <button type="button" title={title} aria-expanded={open} className="tool" onClick={() => setOpen(!open)}>
-      {icon}<span>{value}</span><ChevronDown size={14}/>
-    </button>
-    {open && <div className="options">
-      <p className="px-3 pt-1.5 pb-2 text-xs text-zinc-400">{title}</p>
-      {options.map(opt => <button type="button" key={opt} className={value === opt ? 'chosen' : ''}
-        onClick={() => { onSelect(opt); setOpen(false) }}>
-        {opt}{value === opt && <Check size={15}/>}
-      </button>)}
-    </div>}
-  </div>
-}
+import { ControllerMenu, Menu } from './Menu'
+import type { ControllerChoice } from './prototype/controller'
 
 const tabs = { image: Image, edit: SquarePen, video: Clapperboard }
 const hint = {
@@ -44,7 +14,8 @@ const hint = {
 }
 
 interface Props {
-  agent?: {
+  agent: {
+    controller: ControllerChoice
     selected:boolean, select:()=>void, approval:boolean, setApproval:(v:boolean)=>void,state?:Run['state']
   }
   draft: Draft
@@ -62,7 +33,7 @@ export default function Composer({ draft, onPatch, switchMode, onSubmit, busy, n
   const [loading, setLoading] = useState(false)
   const [drag, setDrag] = useState(false)
   const video = mode === 'video'
-  const smart = agent?.selected
+  const smart = agent.selected
   async function attach(image?: File) {
     if (!image || loading) return
     setLoading(true)
@@ -82,13 +53,13 @@ export default function Composer({ draft, onPatch, switchMode, onSubmit, busy, n
     if (!prompt.trim()) { notify('先描述一下你的创意吧'); text.current?.focus(); return }
     onSubmit()
   }
-  return <div className={'composer ' + (agent?'with-agent ':'') + (drag ? 'dragging' : '')}
+  return <div className={'composer with-agent ' + (drag ? 'dragging' : '')}
     onDragOver={e => {e.preventDefault(); setDrag(true)}}
     onDragLeave={e => {if (!e.currentTarget.contains(e.relatedTarget as Node)) setDrag(false)}}
     onDrop={e => {e.preventDefault(); setDrag(false); void attach(e.dataTransfer.files[0])}}>
     <div className="flex items-center justify-between gap-1">
       <div className="tabs flex">
-        {agent&&<button type="button" aria-pressed={smart} disabled={loading} onClick={agent.select}><Bot size={19}/>Agent 创作</button>}
+        <button type="button" aria-pressed={smart} disabled={loading} onClick={agent.select}><Bot size={19}/>Agent 创作</button>
         {(Object.keys(modes) as Mode[]).map(key => {
           const Icon = tabs[key]
           return <button type="button" key={key} aria-pressed={!smart && key === mode} disabled={loading}
@@ -119,6 +90,7 @@ export default function Composer({ draft, onPatch, switchMode, onSubmit, busy, n
       {smart?<div className="tools smart-tools flex items-center gap-2">
         <Menu title="执行模式" icon={<WandSparkles size={17} color="#7650ef"/>} value={agent.approval?'先确认计划':'自动执行'}
           options={['自动执行','先确认计划']} onSelect={v=>agent.setApproval(v==='先确认计划')}/>
+        <ControllerMenu choice={agent.controller}/>
         <div className="starters">
           {ideas.slice(0,3).map(([name,,value])=><button type="button" key={name} onClick={()=>{onPatch({prompt:value});text.current?.focus()}}>
             {name}<ArrowUpRight size={13}/>
@@ -137,7 +109,7 @@ export default function Composer({ draft, onPatch, switchMode, onSubmit, busy, n
           options={styles} onSelect={style => onPatch({style})}/>
       </div>}
       <button type="button" className="primary generate" onClick={submit} disabled={busy || loading} title="Ctrl / ⌘ + Enter">
-        {busy ? agent?.state&&agent.state!=='running'?status[agent.state]:<><LoaderCircle size={18} className="animate-spin"/>任务进行中</> :smart?<><Sparkles size={18} fill="currentColor"/>{agent.approval?'生成计划':'开始创作'}</> :
+        {busy ? agent.state&&agent.state!=='running'?status[agent.state]:<><LoaderCircle size={18} className="animate-spin"/>任务进行中</> :smart?<><Sparkles size={18} fill="currentColor"/>{agent.approval?'生成计划':'开始创作'}</> :
           <><Sparkles size={18} fill="currentColor"/>开始生成<span className="price"><Zap size={14} fill="currentColor"/>{cost(draft)}</span></>}
       </button>
     </div>

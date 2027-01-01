@@ -20,11 +20,11 @@ header { height: 72px; position: relative; z-index: 3; border-bottom: 1px solid 
 .brand { font: 800 29px/1 "Segoe UI", Arial, sans-serif; letter-spacing: -1.35px; gap: 8px; color: #1b1a29; }
 .brand img { width: 37px; }
 nav { margin-left: 52px; }
-nav a, .tabs button, .subtle, .balance, .primary, .secondary, .icon, .tool, .notice, .price, .duration {
+nav :is(a, .history-link), .tabs button, .subtle, .balance, .primary, .secondary, .icon, .tool, .notice, .price, .duration {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
 }
-nav a { font-size: 15px; font-weight: 500; color: #60606f; padding: 9px 16px; border-radius: 11px; }
-nav a svg { width: 17px; height: 17px; }
+nav :is(a, .history-link) { font-size: 15px; font-weight: 500; color: #60606f; padding: 9px 16px; border-radius: 11px; }
+nav :is(a, .history-link) svg { width: 17px; height: 17px; }
 nav .active, .tabs button[aria-pressed=true] { background: #f0ecff; color: #7045f5; font-weight: 600; }
 .icon { width: 32px; height: 32px; color: #666878; border-radius: 50%; }
 .icon:hover, .secondary:hover, .tool:hover, .tool[aria-expanded=true] { background: #f2efff; color: var(--purple); }
@@ -53,7 +53,7 @@ h1 svg { width: 1.23em; height: 1.18em; }
 .tabs { gap: 5px; margin-left: -3px; }
 .tabs button { border-radius: 11px; padding: 9px 15px; font-size: 15px; font-weight: 500; color: #565864; gap: 8px; }
 .subtle { padding: 5px 0; font-size: 14px; color: var(--muted); }
-.tabs button:hover, nav a:hover, .subtle:hover, .filters button:hover { color: var(--purple); }
+.tabs button:hover, nav :is(a, .history-link):hover, .subtle:hover, .filters button:hover { color: var(--purple); }
 .prompt { margin: 24px 1px 23px; min-height: 83px; }
 .uploader { width: 74px; height: 76px; color: #878998; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; background: #fafafe; border: 1px dashed #cfd0de; border-radius: 13px; overflow: hidden; }
 .uploader:hover, .dragging .uploader { border-color: #9474fe; color: var(--purple); background: #f7f4ff; }
@@ -86,13 +86,8 @@ h2 svg { color: var(--purple); stroke-width: 2.2; height: 24px; width: 24px; }
 .like { position: absolute; right: 7px; bottom: 6px; padding: 11px; border-radius: 50%; }
 .like:hover { background: #ffffff26; transform: scale(1.1); }
 .tile:focus-within { outline: 3px solid #b9abff; outline-offset: 2px; }
-.history { padding-top: 54px; }
-.search { margin-left: auto; background: #f6f6fa; border-radius: 12px; padding: 10px 14px; color: #818293; display: flex; align-items: center; gap: 10px; font-size: 14px; }
-.search input { outline: none; width: 160px; color: #333340; }
 .empty { min-height: 230px; border-radius: 20px; color: #858494; background: #faf9fd; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
 .empty > svg { color: #a891fe; }
-.progress-box { margin: 22px auto 32px; padding: 22px; border: 1px solid #e7e1ff; border-radius: 18px; }
-.bar { background: linear-gradient(90deg,#885cfb,#a988ff,#76b3ff); border-radius: inherit; height: 100%; transition: width .15s; }
 body:has(dialog[open]) { overflow: hidden; }
 dialog { margin: auto; border: 0; border-radius: 23px; width: max-content; max-width: 94vw; max-height: 92dvh; color: inherit; box-shadow: 0 20px 80px #13122626; }
 dialog::backdrop { background: #16142170; backdrop-filter: blur(5px); }
@@ -107,7 +102,7 @@ dialog::backdrop { background: #16142170; backdrop-filter: blur(5px); }
 .notice { font-size: 14px; border-radius: 12px; color: white; background: #27253aeb; padding: 11px 18px; z-index: 10; position: fixed; left: 50%; transform: translateX(-50%); bottom: 32px; max-width: 94vw; white-space: normal; box-shadow: 0 3px 24px #3026681c; pointer-events: none; }
 @media (max-width: 860px) {
   nav { margin-left: 25px; }
-  nav a { padding-inline: 11px; }
+  nav :is(a, .history-link) { padding-inline: 11px; }
   .hero { padding: 44px 5% 48px; }
   .tool { padding-inline: 8px; gap: 5px; font-size: 13px; }
   .tools { gap: 6px; }
@@ -121,8 +116,8 @@ dialog::backdrop { background: #16142170; backdrop-filter: blur(5px); }
   .brand { font-size: 24px; gap: 5px; }
   .brand img { width: 29px; }
   nav { margin-left: 16px; gap: 0; }
-  nav a { padding: 8px; font-size: 13px; border-radius: 8px; }
-  nav a svg, .help { display: none; }
+  nav :is(a, .history-link) { padding: 8px; font-size: 13px; border-radius: 8px; }
+  nav :is(a, .history-link) svg, .help { display: none; }
   .balance { font-size: 12px; gap: 3px; padding: 5px 8px; }
   .avatar { width: 29px; height: 29px; }
   .hero { padding: 38px 4% 39px; }
@@ -153,8 +148,6 @@ dialog::backdrop { background: #16142170; backdrop-filter: blur(5px); }
   .like { bottom: 0; right: 0; }
   .like svg { width: 16px; }
   .duration { left: 9px; top: 9px; padding: 3px 7px; font-size: 11px; }
-  .history { padding-top: 26px; }
-  .search input { width: 105px; }
   .detail { display: block; }
   .media { min-height: 0; }
   .media img, .media video { max-height: 39dvh; }
@@ -169,7 +162,6 @@ dialog::backdrop { background: #16142170; backdrop-filter: blur(5px); }
 @media (max-width: 355px) {
   .tabs svg, .tool img, .balance svg { display: none; }
   nav { margin-left: 6px; }
-  .search input { width: 80px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before { transition-duration: 0s !important; }

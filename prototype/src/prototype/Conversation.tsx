@@ -1,5 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUp, Plus, ArrowUpRight, ChevronDown, Circle, Check, LoaderCircle, Pause, Play, X, Sparkles, PanelLeftClose, RotateCw, ListChecks, Square, PencilLine, WandSparkles, ChevronRight} from 'lucide-react'
+import { ControllerMenu, Menu } from '../Menu'
+import type { ControllerChoice } from './controller'
 import {active, ideas, status, type Asset, type Run} from './demo'
 
 export function RunInfo({run,change,edit,details,showBoard}:{run:Run,change:(state:Run['state'])=>void,edit:()=>void,details:()=>void,showBoard:()=>void}) {
@@ -43,6 +45,7 @@ export function Trace({runs}:{runs:Run[]}) {
     {!runs.length&&<p className="blank">发送创作需求后，可以在这里查看每一步。</p>}
     {runs.slice().reverse().map(r=><section key={r.id}>
       <h3>{r.goal}</h3>
+      {!r.options&&<p>主控模型 · {r.controller?.label ?? '未记录'}</p>}
       <p>{status[r.state]} · {(r.steps.slice(0,r.cursor).reduce((sum,s)=>sum+s.duration,0)/1000).toFixed(1)} 秒 · {r.cursor*128} Tokens · ¥{(r.cursor*.03).toFixed(2)}</p>
       {r.steps.map((s,i)=><details key={i} open={i===r.cursor}>
         <summary>{s.title}<span>{i<r.cursor?'完成':i===r.cursor?status[r.state]:'未执行'}</span></summary>
@@ -56,13 +59,13 @@ export function Trace({runs}:{runs:Run[]}) {
 }
 
 type Props={
+  controller:ControllerChoice
   runs:Run[],refAsset?:Asset,removeRef:()=>void,send:()=>void,change:(state:Run['state'])=>void,
   goal:string,setGoal:(goal:string)=>void,attach:(file:File)=>void,close:()=>void,details:()=>void,
   approval:boolean,setApproval:(value:boolean)=>void,showBoard:()=>void,edit:()=>void
 }
 export function Conversation(p:Props) {
   const [page,setPage]=useState(0)
-  const [menu,setMenu]=useState(false)
   const file=useRef<HTMLInputElement>(null)
   const input=useRef<HTMLTextAreaElement>(null)
   const thread=useRef<HTMLDivElement>(null)
@@ -106,12 +109,9 @@ export function Conversation(p:Props) {
         <div className="input-row">
           <input hidden type="file" ref={file} accept="image/png,image/jpeg,image/webp" onChange={e=>{if(e.target.files?.[0])p.attach(e.target.files[0]);e.target.value=''}}/>
           <button className="add" title="添加参考图" onClick={()=>file.current?.click()}><Plus/></button>
-          <div className="mode" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setMenu(false)}}>
-            <button onClick={()=>setMenu(!menu)}><WandSparkles/>{p.approval?'先确认计划':'自动模式'}<ChevronDown/></button>
-            {menu&&<div className="mode-menu">
-              {['自动模式','先确认计划'].map((s,i)=><button key={s} onClick={()=>{p.setApproval(!!i);setMenu(false)}}>{s}{!!i===p.approval&&<Check/>}</button>)}
-            </div>}
-          </div>
+          <Menu chat title="执行模式" icon={<WandSparkles/>} value={p.approval?'先确认计划':'自动模式'}
+            options={['自动模式','先确认计划']} onSelect={mode=>p.setApproval(mode==='先确认计划')}/>
+          <ControllerMenu chat choice={p.controller}/>
           <button title="发送" className="send" onClick={p.send}><ArrowUp/></button>
         </div>
       </div>

@@ -7,6 +7,7 @@ import Process from './Process'
 import {active,blank,ideas,place,plan,projects,save,simulate,uid,videoInputs,type Asset,type Project,type Run} from './demo'
 import Board,{exportItem} from './Board'
 import {Conversation, Trace} from './Conversation'
+import {useController} from './controller'
 import './prototype.css'
 
 const panels={history:'历史项目',library:'素材库',layers:'画布图层',export:'导出作品',trace:'执行记录',help:'使用帮助',settings:'创作设置',note:'画布文字',rename:'项目名称',preview:'作品预览',inspire:'灵感模板',replace:'修改创作计划',remove:'删除项目'}
@@ -41,6 +42,7 @@ export default function Studio(){
     clearTimeout(timer.current)
     timer.current=window.setTimeout(()=>setNotice(''),2400)
   }
+  const controller=useController(notify)
   function showBoard() {
     if(goal===run?.goal){setGoal('');setRef(undefined)}
     setCanvas(true);setFocus(v=>v+1);if(mobile())setCollapsed(true);window.scrollTo(0,0)
@@ -88,8 +90,8 @@ export default function Studio(){
       return ()=>clearTimeout(timeout)
     }
     const inputs=current.kind==='video'?videoInputs(run,assets).map(a=>a.id):undefined
-    const controller=new AbortController()
-    const signal=controller.signal
+    const abort=new AbortController()
+    const signal=abort.signal
     simulate(run,assets,signal).then(asset=>{
       if(signal.aborted)return
       setProject(prev=>{
@@ -105,7 +107,7 @@ export default function Studio(){
     }).catch(()=>{
       if(!signal.aborted)patchLast({state:'error',error:'模拟生成失败，请重试或调整创作计划。'})
     })
-    return ()=>controller.abort()
+    return ()=>abort.abort()
   },[run])
 
   function start(replace=false,options?:Draft) {
@@ -118,6 +120,10 @@ export default function Studio(){
       setPanel('replace')
       return
     }
+    if(!options && !controller.selected){
+      notify(controller.warning)
+      return
+    }
     const position=text.match(/第([一二三四五六1-6])张?分镜/)
     const index=position?Number(position[1])||'零一二三四五六'.indexOf(position[1]):0
     const frame=index?assets.filter(a=>a.title.startsWith('分镜 0'+index)).at(-1):undefined
@@ -126,6 +132,8 @@ export default function Studio(){
       ref||frame||(replace?run?.ref:undefined)||(/这张|上一张|修改|编辑|调成|黑白|改成|替换|转为视频/.test(text)?last:undefined)
     if(!source&&/编辑|换背景|改成黑白|修改图片/.test(text)) {notify('请先添加参考图，或选择画布中的图片');return}
     const next={...plan(text,source,approval,options),retryDemo}
+    // 只在新建 Agent 轮次时保存选择，确认、继续和重试均使用原记录。
+    if(!options && controller.selected) next.controller={...controller.selected}
     const name=ideas.find(idea=>idea[2]===text)?.[0]||text.slice(0,16)
     const base=!canvas&&!replace&&!source&&run?blank():project
     setProject({...base,name:base.name==='未命名项目'?name:base.name,
@@ -178,7 +186,7 @@ export default function Studio(){
   const rail=[['history','历史项目',History],['library','素材库',FolderClosed],['inspire','灵感模板',GalleryVerticalEnd],['settings','创作设置',Settings2],['help','使用帮助',CircleHelp]] as const
   return <>
     <div className="mira-home" hidden={canvas}>
-      <App agent={{goal,reference:ref?.image,visible:!canvas,
+      <App agent={{controller,goal,reference:ref?.image,visible:!canvas,
         update:patch=>{
           if(patch.prompt!==undefined)setGoal(patch.prompt)
           if('reference' in patch)setRef(patch.reference?{image:patch.reference,id:uid(),x:0,y:0,title:'参考图'}:undefined)
@@ -207,7 +215,7 @@ export default function Studio(){
         <button className="create" title="新建项目" onClick={()=>{openProject(blank());notify('已打开新项目')}}><Plus/></button>
         {rail.map(([name,label,Icon])=><button key={name} title={label} className={name==='settings'?'mt-auto':''} onClick={()=>setPanel(name)}><Icon/></button>)}
       </nav>
-      <Conversation runs={runs} refAsset={ref} removeRef={()=>setRef(undefined)} goal={goal} setGoal={setGoal} send={()=>start()}
+      <Conversation controller={controller} runs={runs} refAsset={ref} removeRef={()=>setRef(undefined)} goal={goal} setGoal={setGoal} send={()=>start()}
         edit={edit} attach={file=>attach(file,true)} change={change} close={()=>setCollapsed(true)} details={()=>setPanel('trace')}
         approval={approval} setApproval={setApproval} showBoard={showBoard}/>
       <div className="splitter" onPointerDown={e=>{
@@ -234,7 +242,6 @@ export default function Studio(){
             </button>
             <button title="删除项目" className="plain" onClick={()=>{setRemove(p);setPanel('remove')}}><Trash2/></button>
           </div>)}
-          <a className="link" href="?classic#history">查看旧版作品记录 <ArrowUpRight/></a>
         </>}
         {panel==='remove'&&toRemove&&<><p>确定删除「{toRemove.name}」及其所有画布作品吗？</p><button className="purple mt-4" onClick={async()=>{
           await save(toRemove,true)
@@ -279,6 +286,7 @@ export default function Studio(){
           else add({title:'文字便签',text:value})
           close()
         }}>
+          {panel==='replace'&&!run?.options&&!controller.selected&&<p role="alert">{controller.warning}</p>}
           {panel==='replace'&&<p>当前计划已暂停。确认后保留已有作品，按新需求重新规划。</p>}
           {panel==='rename'?<input autoFocus maxLength={40} aria-label="项目名称" value={value} onChange={e=>setValue(e.target.value)}/>:
           <textarea autoFocus maxLength={1600} aria-label={panels[panel]} value={value} placeholder="输入文字…" onChange={e=>setValue(e.target.value)}/>}

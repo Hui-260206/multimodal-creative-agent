@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { ArrowUpRight, Clapperboard, Copy, Download, Heart, Play, SquarePen, Trash2, X } from 'lucide-react'
-import { modes, type Mode, type Work } from './data'
+import { ArrowUpRight, Clapperboard, Copy, Download, Heart, Play, SquarePen, X } from 'lucide-react'
+import type { Mode, Work } from './data'
 import { download } from './media'
 
 export function Modal({children, close, label}: { children: ReactNode, close: () => void, label: string }) {
@@ -19,12 +19,11 @@ export function Modal({children, close, label}: { children: ReactNode, close: ()
   </dialog>
 }
 
-export function Grid({ works, favorites, onFavorite, preview, history = false }: {
+export function Grid({ works, favorites, onFavorite, preview }: {
   works: Work[]
   favorites: string[]
   onFavorite: (id: string) => void
   preview: (item: Work) => void
-  history?: boolean
 }) {
   return <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
     {works.map(item => {
@@ -41,17 +40,14 @@ export function Grid({ works, favorites, onFavorite, preview, history = false }:
             <Heart size={18} fill={liked ? '#ff637d' : 'none'} color={liked ? '#ff637d' : 'white'}/>
           </button>
         </div>
-        {history && <div className="flex items-center justify-between text-xs text-zinc-500 mt-2.5 mb-2">
-          {modes[item.mode]}<span>{new Date(item.time!).toLocaleString('zh-CN', { month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' })}</span>
-        </div>}
       </article>
     })}
   </div>
 }
 
-export function Detail({ work, close, reuse, remove, notify }: {
+export function Detail({ work, close, reuse, notify }: {
   work: Work, close: () => void, reuse: (item: Work, mode?: Mode) => void,
-  remove: (id: string) => void, notify: (text: string) => void
+  notify: (text: string) => void
 }) {
   const copy = async () => {
     try { await navigator.clipboard.writeText(work.prompt); notify('已复制提示词') }
@@ -64,7 +60,7 @@ export function Detail({ work, close, reuse, remove, notify }: {
           <img src={work.cover} alt={work.title}/>}
       </div>
       <div className="detail-body">
-        <h2>{work.time ? modes[work.mode] : work.title}</h2>
+        <h2>{work.title}</h2>
         <div className="flex flex-wrap gap-2 text-xs text-zinc-500">
           {[work.model, work.ratio, work.clip ? work.duration + ' 秒' : work.style].map(text =>
             <span className="bg-zinc-100 rounded-md px-2 py-1" key={text}>{text}</span>)}
@@ -76,14 +72,13 @@ export function Detail({ work, close, reuse, remove, notify }: {
           <p className="leading-6 text-sm text-zinc-600 mt-1 max-h-36 overflow-auto break-words select-text">{work.prompt}</p>
         </div>
         <div className="mt-auto grid gap-2">
-          <button className="primary" onClick={() => reuse(work)}><ArrowUpRight size={18}/>{work.time ? '复用参数' : '使用同款'}</button>
+          <button className="primary" onClick={() => reuse(work)}><ArrowUpRight size={18}/>使用同款</button>
           {!work.clip && <div className="grid grid-cols-2 gap-2">
             <button className="secondary" onClick={() => reuse(work, 'edit')}><SquarePen size={16}/>继续编辑</button>
             <button className="secondary" onClick={() => reuse(work, 'video')}><Clapperboard size={16}/>转为视频</button>
           </div>}
           <div className="flex gap-2">
             <button className="secondary flex-1" onClick={() => download(work)}><Download size={16}/>下载{work.clip ? '视频' : '图片'}</button>
-            {work.time && <button className="secondary text-rose-500" title="删除作品" onClick={() => remove(work.id)}><Trash2 size={16}/></button>}
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import {examples, matchExample, type Draft} from '../data'
+import type {Controller} from './controller'
 import {record,generate} from '../media'
 
 export const ideas = [
@@ -18,6 +19,7 @@ export type Step = {
 }
 export type Run = {
   options?: Draft
+  controller?: Controller
   id:string, goal:string, ref?:Asset, source:string, steps:Step[], cursor:number,
   state:'running'|'paused'|'done'|'stopped'|'approval'|'error', seconds:number, error?:string, retryDemo?:boolean
 }

@@ -54,6 +54,8 @@
     .canvas-link{padding-inline:9px}
   }
   @media(max-width:800px){
+    .smart-tools {gap:4px}
+    .starters {margin-left:0}
     .proc-body{grid-template-columns:1fr}
     .proc-body>div:first-child{border:0;padding-right:0}
     .process{padding:18px}
@@ -68,6 +70,8 @@
   }
   @media(max-width:720px){
     .with-agent .tools.smart-tools{display:flex;justify-content:flex-start}
+    /* 窄屏的提交按钮在工具栏下方，给展开的两项菜单留出位置。 */
+    .smart-tools:has(.options){margin-bottom:124px}
     .starters{margin-left:0}
     .starters button{font-size:12px;padding:7px}
     .starters:before{margin:0}
@@ -88,6 +92,16 @@
     .starters button{padding:8px}
     .with-agent .tabs button:first-child svg{display:block}
   }
+  @media(max-width:560px), (min-width:721px) and (max-width:750px){
+    .smart-tools .tool {padding-inline:6px;gap:4px}
+    .smart-tools .tool img {display:none}
+    .starters:before {margin-inline:2px}
+  }
+  @media(max-width:420px){
+    .smart-tools .tool {font-size:12px;padding-inline:5px}
+    .starters button {padding-inline:5px}
+    .smart-tools {flex-wrap:wrap}
+  }
   @media(max-width:389px){
     .with-agent .tabs button:first-child svg{display:none}
     .with-agent .tabs button{padding-inline:4px}
@@ -95,6 +109,6 @@
     .proc-heading{gap:4px}
     .header-inner .brand{font-size:21px}
     .brand+nav{margin-left:4px}
-    .header-inner nav a,.canvas-link{padding-inline:5px}
+    .header-inner nav :is(a, .history-link),.canvas-link{padding-inline:5px}
   }
 }

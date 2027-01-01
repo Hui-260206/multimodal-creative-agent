@@ -1,0 +1,72 @@
+{
+  "old": [
+    {
+      "id": "old",
+      "title": "旧样本",
+      "cover": "/art/cloud.png",
+      "mode": "image",
+      "model": "Mira Image 3.0",
+      "ratio": "3:2",
+      "style": "默认风格",
+      "count": 1,
+      "duration": 5,
+      "time": 1798790400000,
+      "prompt": "测试云朵"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p0",
+      "name": "云朵试样",
+      "updated": 1798790400000,
+      "runs": [
+        {
+          "id": "r0",
+          "goal": "云朵海报和文案",
+          "source": "cloud",
+          "state": "paused",
+          "cursor": 2,
+          "seconds": 5,
+          "steps": [
+            {
+              "kind": "plan",
+              "actor": "主控 Agent",
+              "reason": "生成一张海报和配套文案。",
+              "title": "分析需求与规划任务",
+              "duration": 500,
+              "tool": "plan_tasks"
+            },
+            {
+              "kind": "image",
+              "actor": "设计",
+              "reason": "展示云朵",
+              "title": "生成海报",
+              "duration": 500,
+              "tool": "image",
+              "result": "cloud-art"
+            },
+            {
+              "kind": "text",
+              "actor": "文案",
+              "reason": "搭配文案",
+              "title": "撰写文案",
+              "duration": 2500,
+              "tool": "copy"
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "id": "cloud-art",
+          "title": "海报",
+          "image": "/art/cloud.png",
+          "x": 80,
+          "y": 60
+        }
+      ]
+    }
+  ],
+  "likes": "[\"cloud\"]",
+  "balance": "1230"
+}

@@ -4,17 +4,17 @@
 
 > 总体方向已确认（2026-12-30） · 目标版本 V1.0 · 单人开发 5 周 · 预计 135 小时
 >
-> **2027-01-01 · 第 02 项待评审**　[原型基线与清理提案](../openspec/changes/consolidate-studio-and-add-controller-picker/proposal.md) · [设计与共享依赖](../openspec/changes/consolidate-studio-and-add-controller-picker/design.md) · [任务与验收](../openspec/changes/consolidate-studio-and-add-controller-picker/tasks.md)
+> **2027-01-01 · 第 02 项已验收并归档**　[验收路径与结果](../openspec/changes/archive/2027-01-01-consolidate-studio-and-add-controller-picker/evidence/results.md) · [截图对照](../openspec/changes/archive/2027-01-01-consolidate-studio-and-add-controller-picker/evidence/comparison.md) · [已批准提案](../openspec/changes/archive/2027-01-01-consolidate-studio-and-add-controller-picker/proposal.md)
 >
 > **第 01 项已通过并归档**　[评审记录](../openspec/changes/archive/2027-01-01-establish-project-governance/proposal.md) · [需求覆盖核查表](../openspec/changes/archive/2027-01-01-establish-project-governance/tasks.md) · [核查方法与取舍](../openspec/changes/archive/2027-01-01-establish-project-governance/design.md)
 >
-> 当前已有前端交互原型，尚未接入真实模型，也未开始后端开发。文档覆盖核查已完成，产品用例未运行。本文档中的成功率、工时和性能均为目标或估算。
+> 当前版前端原型已移除旧入口并接入两项演示主控选择。第 02 项前端演示已验收，真实模型、后端与总体产品验收仍待开展。成功率、工时和性能指标均为目标或估算。
 
 ## 从哪里开始
 
 项目采用 **OpenSpec** 管理规格驱动开发（SDD），先写清可验证的行为，再按获批的变更实施。先读 [OpenSpec 开发规范](00-project/02-SDD开发规范.md)，再查[当前进度与下一步](00-project/03-项目记忆管理规范.md)。
 
-查五周排期和产品目标看 `docs/`。OpenSpec 已在仓库根目录启用。查生效的主规格看 `openspec/specs/`（目前为空），查在审或实施中的变更看 `openspec/changes/`，追溯已归档的设计和验收记录看 `openspec/changes/archive/`。
+查五周排期和产品目标看 `docs/`。OpenSpec 已在仓库根目录启用。生效的主规格包括[创作台](../openspec/specs/studio-workspace/spec.md)和[主控模型选择](../openspec/specs/controller-selection/spec.md)，查在审或实施中的变更看 `openspec/changes/`，追溯已归档的设计和验收记录看 `openspec/changes/archive/`。
 
 | 想了解的问题 | 对应文档 | 本次阅读重点 |
 |---|---|---|
@@ -48,4 +48,4 @@
 | 待决定 | 各 OpenSpec 变更的实施范围、具体模型和试验预算。总体设计的确认不授权实施或付费。 |
 | 待验证 | 参考图编辑、多分镜输入、5 秒与 10 秒成片效果、任务查询和实际费用。 |
 
-原型查阅可从[原型说明](../prototype/README.md)开始。旧入口目前仍在，待原型清理变更获批并记录基线后处理。用于核对现状的 Git 提交为 `8d4757b`。
+当前版见[原型启动说明](../prototype/README.md)。修改前的默认版基线为提交 `8d4757b`。离线 HTML 保留原快照，当前功能请在开发服务或构建预览中验收。
