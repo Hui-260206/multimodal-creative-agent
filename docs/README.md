@@ -4,13 +4,17 @@
 
 > 总体方向已确认（2026-12-30） · 目标版本 V1.0 · 单人开发 5 周 · 预计 135 小时
 >
-> 当前仓库已有前端交互原型。本轮只整理设计与计划，尚未接入真实模型，也未开始后端开发。本文档中的成功率、工时和性能均为目标或估算。
+> **2027-01-01 · 第 02 项待评审**　[原型基线与清理提案](../openspec/changes/consolidate-studio-and-add-controller-picker/proposal.md) · [设计与共享依赖](../openspec/changes/consolidate-studio-and-add-controller-picker/design.md) · [任务与验收](../openspec/changes/consolidate-studio-and-add-controller-picker/tasks.md)
+>
+> **第 01 项已通过并归档**　[评审记录](../openspec/changes/archive/2027-01-01-establish-project-governance/proposal.md) · [需求覆盖核查表](../openspec/changes/archive/2027-01-01-establish-project-governance/tasks.md) · [核查方法与取舍](../openspec/changes/archive/2027-01-01-establish-project-governance/design.md)
+>
+> 当前已有前端交互原型，尚未接入真实模型，也未开始后端开发。文档覆盖核查已完成，产品用例未运行。本文档中的成功率、工时和性能均为目标或估算。
 
 ## 从哪里开始
 
 项目采用 **OpenSpec** 管理规格驱动开发（SDD），先写清可验证的行为，再按获批的变更实施。先读 [OpenSpec 开发规范](00-project/02-SDD开发规范.md)，再查[当前进度与下一步](00-project/03-项目记忆管理规范.md)。
 
-查五周排期和产品目标看 `docs/`。OpenSpec 启用后，查现行行为看 `openspec/specs/`，查在审或实施中的变更看 `openspec/changes/`，追溯已归档的设计和验收记录看 `openspec/changes/archive/`。
+查五周排期和产品目标看 `docs/`。OpenSpec 已在仓库根目录启用。查生效的主规格看 `openspec/specs/`（目前为空），查在审或实施中的变更看 `openspec/changes/`，追溯已归档的设计和验收记录看 `openspec/changes/archive/`。
 
 | 想了解的问题 | 对应文档 | 本次阅读重点 |
 |---|---|---|

@@ -6,7 +6,7 @@
 
 ## 1. 去哪里查规格
 
-下表以仓库内的默认布局为例。实际目录、必需材料和编写顺序以 OpenSpec 命令行工具（CLI）返回的项目配置和指引为准。
+本仓库已在根目录初始化，使用 [OpenSpec 配置](../../openspec/config.yaml) 中的 `spec-driven` 流程，正文用简体中文。实际目录、必需材料和编写顺序以 OpenSpec 命令行工具（CLI）返回的项目配置和指引为准。
 
 | 位置 | 用途 |
 |---|---|
@@ -19,14 +19,14 @@
 
 ## 2. 从提案到归档
 
-下文的 `openspec-*` 是仓库提供的助手技能，带空格的 `openspec …` 是终端命令。首次使用时，若尚未配置项目，可在确认目标目录后用 `openspec init` 初始化。若已有规格库，先连接已有项目。
+下文的 `openspec-*` 是仓库提供的助手技能，带空格的 `openspec …` 是终端命令。本次使用 Node.js 26.4.0 和 OpenSpec 2.5.0。在新机器上可用 `npm install --global @fission-ai/openspec@2.5.0` 安装同版工具，Windows PowerShell 可使用 `npm.cmd` 与 `openspec.cmd`。已有配置的仓库无需重复初始化。
 
-1. **核对项目。** 运行 `openspec list --json`，确认项目根目录和现有变更。未找到项目时先确认初始化位置或已有规格库。阅读相关主规格、在途变更、产品需求和现有实现，避免重复提案。
+1. **核对项目。** 运行 `openspec list --json` 和 `openspec list --specs --json`，确认项目根目录、现有变更和主规格。未找到项目时先确认初始化位置或已有规格库。阅读相关主规格、在途变更、产品需求和现有实现，避免重复提案。
 2. **准备提案。** 使用 `openspec-propose`，用小写英文和连字符描述意图，如 `add-plan-confirmation`。按 `openspec status --change <变更名> --json` 和各材料的 `openspec instructions` 指引准备下表内容。提案阶段只做规划。
 3. **评审。** 核对材料间的引用，用 `openspec validate <变更名> --strict` 校验变更。项目负责人明确确认后，在提案中记录日期、评审人、结论、获批范围和对应版本。材料齐备或格式校验通过均不代表授权。付费调用还需确认预算。
 4. **实施。** 获批且依赖满足后，使用 `openspec-apply-change` 执行任务，完成一项勾选一项。产品行为、费用、接口语义或数据迁移有实质变化时，暂停受影响的工作，用 `openspec-update-change` 更新相关材料，仅复审变化部分。
 5. **验收。** 按场景记录环境、日期、实际结果、脱敏证据及失败或未测项。必测项全部通过才标为已验证。记录阻塞原因和恢复条件，不能从任务勾选状态推断测试通过。
-6. **同步与归档。** 使用 `openspec-archive-change` 核对材料、任务完成情况和主规格差异。有增量时先确认差异，通过 `openspec-sync-specs` 同步到主规格，复核场景并运行 `openspec validate --specs`。同步或校验失败时保留活动变更。归档后更新计划、决策和交接中的链接。
+6. **同步与归档。** 使用 `openspec-archive-change` 核对材料、任务完成情况和主规格差异。有增量时先确认差异，通过 `openspec-sync-specs` 同步到主规格，复核场景并运行 `openspec validate --specs`。无增量的文档变更跳过主规格同步。同步或校验失败时保留活动变更。归档后更新导航、计划、决策和交接中的链接。
 
 ### 评审时看哪些材料
 
